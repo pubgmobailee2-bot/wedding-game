@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بازی عروسی</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #3b071b, #761d3d, #210611);
+    color: white;
+    font-family: Tahoma, sans-serif;
+    text-align: center;
+}
+
+.box {
+    width: 90%;
+    max-width: 430px;
+    padding: 30px 20px;
+    border: 1px solid #d5ad65;
+    border-radius: 22px;
+    background: rgba(30, 5, 17, 0.85);
+}
+
+h1 {
+    color: #f2d394;
+}
+
+.music {
+    display: block;
+    width: 100%;
+    margin: 12px 0;
+    padding: 15px;
+    border: 1px solid #d5ad65;
+    border-radius: 12px;
+    background: transparent;
+    color: white;
+    font-size: 16px;
+}
+
+.music.selected {
+    background: #9a6a32;
+}
+
+#start {
+    width: 100%;
+    margin-top: 20px;
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    background: #d5ad65;
+    color: #3b071b;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+#start:disabled {
+    opacity: 0.4;
+}
+
+audio {
+    width: 100%;
+    margin-top: 15px;
+}
+</style>
+</head>
+
+<body>
+<div class="box">
+
+    <h1>سلام خوش اومدی ❤️</h1>
+    <p>اگه دوست داشتی یه آهنگ انتخاب کن ادامه بدیم</p>
+
+    <button class="music" data-song="music_01.mp3">🎵 آهنگ اول</button>
+    <button class="music" data-song="music_02.mp3">🎵 آهنگ دوم</button>
+    <button class="music" data-song="music_03.mp3">🎵 آهنگ سوم</button>
+
+    <audio id="player" controls loop></audio>
+
+    <button id="start" disabled>شروع بازی ❤️</button>
+</div>
+
+<script>
+const buttons = document.querySelectorAll(".music");
+const player = document.getElementById("player");
+const start = document.getElementById("start");
+
+buttons.forEach(button => {
+    button.addEventListener("click", () => {
+        buttons.forEach(b => b.classList.remove("selected"));
+        button.classList.add("selected");
+
+        player.src = "/static/music/" + button.dataset.song;
+        player.play();
+        start.disabled = false;
+    });
+});
+
+start.addEventListener("click", () => {
+    window.location.href = "/welcome";
+});
+</script>
+
+</body>
+</html>
